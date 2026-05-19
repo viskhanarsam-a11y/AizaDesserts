@@ -1,4 +1,6 @@
 import "./globals.css";
+import { CartProvider } from "./CartProvider";
+import MiniCart from "./MiniCart";
 
 export const metadata = {
   title: "Aiza Desserts",
@@ -8,7 +10,12 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="ru">
-      <body>{children}</body>
+      <body>
+        <CartProvider>
+          {children}
+          <MiniCart />
+        </CartProvider>
+      </body>
     </html>
   );
 }
