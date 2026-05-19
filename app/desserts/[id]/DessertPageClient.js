@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useCart } from "../../CartProvider";
 import { buildWhatsAppLink, formatPrice, getCategoryName } from "../../helpers";
 
 function QuantityControl({ value, onDecrease, onIncrease }) {
@@ -43,6 +44,9 @@ function DetailPhoto({ dessert, activePhoto, onNextPhoto }) {
 export default function DessertPageClient({ dessert }) {
   const [quantity, setQuantity] = useState(1);
   const [activePhoto, setActivePhoto] = useState(0);
+  const [notice, setNotice] = useState("");
+  const { addItem } = useCart();
+  const itemTotal = dessert.price ? dessert.price * quantity : null;
 
   function nextPhoto() {
     if (dessert.photos.length < 2) {
@@ -50,6 +54,11 @@ export default function DessertPageClient({ dessert }) {
     }
 
     setActivePhoto((current) => (current + 1) % dessert.photos.length);
+  }
+
+  function addDessertToCart() {
+    addItem(dessert, quantity);
+    setNotice(`${dessert.name} добавлен в общий заказ`);
   }
 
   return (
@@ -70,6 +79,7 @@ export default function DessertPageClient({ dessert }) {
             <div className="priceRow">
               <strong>{formatPrice(dessert.price)}</strong>
               <span>{dessert.available ? "Можно заказать" : "Временно недоступно"}</span>
+              {itemTotal ? <em>Итого: {formatPrice(itemTotal)}</em> : null}
             </div>
 
             <div className="orderControls">
@@ -80,10 +90,14 @@ export default function DessertPageClient({ dessert }) {
               <a className="orderButton" href={buildWhatsAppLink("order", dessert, quantity)} target="_blank" rel="noreferrer">
                 Оформить заказ
               </a>
+              <button className="secondaryButton" type="button" onClick={addDessertToCart}>
+                Добавить в общий заказ
+              </button>
               <a className="questionButton" href={buildWhatsAppLink("question", dessert, quantity)} target="_blank" rel="noreferrer">
                 Задать вопрос в WhatsApp
               </a>
             </div>
+            {notice ? <p className="notice">{notice}</p> : null}
           </div>
         </div>
       </section>
