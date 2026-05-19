@@ -1,0 +1,733 @@
+:root {
+  color-scheme: light;
+  --background: #fff8f3;
+  --surface: #ffffff;
+  --surface-warm: #fff0e8;
+  --text: #30231f;
+  --muted: #7c6760;
+  --line: #ecd8cf;
+  --accent: #b84353;
+  --accent-dark: #85313d;
+  --mint: #5c806d;
+  --shadow: 0 18px 48px rgba(99, 61, 47, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(255, 225, 214, 0.85), transparent 34rem),
+    linear-gradient(180deg, #fff8f3 0%, #fff4ee 58%, #ffffff 100%);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.pageShell {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.intro {
+  min-height: 220px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: end;
+  padding: 32px 0 28px;
+}
+
+.eyebrow,
+.categoryLabel {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 780px;
+  margin-bottom: 16px;
+  font-size: clamp(3rem, 8vw, 7.2rem);
+  line-height: 0.92;
+  letter-spacing: 0;
+}
+
+.introText {
+  max-width: 640px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.quickContact {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 30px rgba(99, 61, 47, 0.08);
+  color: var(--accent-dark);
+  font-weight: 800;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.quickContact:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.catalogLayout {
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(380px, 0.9fr) minmax(260px, 0.45fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.catalogSection {
+  display: grid;
+  gap: 18px;
+}
+
+.catalogHeader {
+  display: flex;
+  gap: 16px;
+  align-items: end;
+  justify-content: space-between;
+  padding-top: 4px;
+}
+
+.catalogHeader h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 3.1rem);
+  line-height: 1;
+}
+
+.catalogHeader span {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.catalogColumn,
+.detailPanel,
+.cartPanel {
+  min-width: 0;
+}
+
+.categoryRail {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 12px 0 16px;
+  background: linear-gradient(180deg, rgba(255, 248, 243, 0.96), rgba(255, 248, 243, 0.78));
+  backdrop-filter: blur(12px);
+  scrollbar-width: none;
+}
+
+.categoryRail::-webkit-scrollbar {
+  display: none;
+}
+
+.categoryButton {
+  flex: 0 0 auto;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 15px;
+  background: rgba(255, 255, 255, 0.84);
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 800;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.categoryButton:hover,
+.categoryButton.active {
+  transform: translateY(-1px);
+  border-color: rgba(184, 67, 83, 0.35);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.dessertGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dessertCard {
+  display: grid;
+  grid-template-rows: 168px 1fr;
+  overflow: hidden;
+  border: 1px solid rgba(236, 216, 207, 0.9);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 28px rgba(99, 61, 47, 0.08);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.dessertCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(184, 67, 83, 0.46);
+  box-shadow: var(--shadow);
+}
+
+.cardPhoto {
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff1ea, #f8ddd6);
+}
+
+.cardPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 260ms ease;
+}
+
+.dessertCard:hover .cardPhoto img {
+  transform: scale(1.04);
+}
+
+.cardPhoto span {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  padding: 18px;
+  color: var(--accent-dark);
+  font-weight: 800;
+  text-align: center;
+}
+
+.cardBody {
+  display: grid;
+  gap: 9px;
+  padding: 16px;
+}
+
+.cardBody small {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.cardBody strong {
+  font-size: 1.05rem;
+}
+
+.cardBody p {
+  display: -webkit-box;
+  min-height: 46px;
+  margin: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.cardFooter {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cardFooter span {
+  color: var(--accent-dark);
+  font-weight: 900;
+}
+
+.cardFooter em {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: var(--surface-warm);
+  color: var(--accent-dark);
+  font-style: normal;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.detailPanel,
+.cartPanel {
+  position: sticky;
+  top: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(236, 216, 207, 0.9);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+}
+
+.dessertDetailLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.72fr);
+  gap: 20px;
+  align-items: start;
+  padding-top: 18px;
+}
+
+.backLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--accent-dark);
+  font-weight: 900;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.backLink:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(99, 61, 47, 0.08);
+}
+
+.staticPanel {
+  position: sticky;
+  top: 18px;
+}
+
+.dessertPage h1 {
+  margin-bottom: 14px;
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 1;
+}
+
+.photoButton,
+.photoPlaceholder {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  border: 0;
+  background: linear-gradient(135deg, #fff2eb, #f3d6cf);
+}
+
+.detailPhoto {
+  overflow: hidden;
+  border: 1px solid rgba(236, 216, 207, 0.9);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.photoButton {
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.photoButton img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  transition: transform 320ms ease;
+}
+
+.detailPhoto img {
+  height: min(68vh, 680px);
+  min-height: 430px;
+}
+
+.photoButton:hover img {
+  transform: scale(1.025);
+}
+
+.photoCounter {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(48, 35, 31, 0.68);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.photoPlaceholder {
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  padding: 34px;
+  text-align: center;
+}
+
+.placeholderMark {
+  justify-self: center;
+  display: grid;
+  width: 70px;
+  height: 70px;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--accent);
+  font-weight: 900;
+  box-shadow: 0 12px 30px rgba(99, 61, 47, 0.1);
+}
+
+.photoPlaceholder strong {
+  font-size: 1.35rem;
+}
+
+.photoPlaceholder small {
+  max-width: 260px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.detailContent,
+.cartPanel {
+  padding: 20px;
+}
+
+.detailContent h2,
+.cartPanel h2 {
+  margin-bottom: 10px;
+  font-size: 1.7rem;
+  line-height: 1.16;
+  letter-spacing: 0;
+}
+
+.detailContent p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.priceRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--surface-warm);
+}
+
+.priceRow strong {
+  color: var(--accent-dark);
+  font-size: 1.2rem;
+}
+
+.priceRow span {
+  color: var(--mint);
+  font-weight: 800;
+}
+
+.actionBlock {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.quantity {
+  display: grid;
+  grid-template-columns: 44px 46px 44px;
+  align-items: center;
+  overflow: hidden;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.quantity button {
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--accent-dark);
+  font-size: 1.2rem;
+  font-weight: 900;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.quantity button:hover {
+  background: var(--surface-warm);
+}
+
+.quantity button:active {
+  transform: scale(0.94);
+}
+
+.quantity span {
+  font-weight: 900;
+  text-align: center;
+}
+
+.secondaryButton,
+.orderButton,
+.questionButton {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 900;
+  text-align: center;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.secondaryButton {
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--accent-dark);
+}
+
+.secondaryButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(99, 61, 47, 0.08);
+}
+
+.whatsappActions {
+  display: grid;
+  gap: 10px;
+}
+
+.orderControls {
+  margin: 18px 0 14px;
+}
+
+.orderButton {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 14px 28px rgba(184, 67, 83, 0.26);
+}
+
+.orderButton:hover {
+  transform: translateY(-2px);
+  background: var(--accent-dark);
+  box-shadow: 0 18px 34px rgba(184, 67, 83, 0.34);
+}
+
+.questionButton {
+  border: 1px solid rgba(92, 128, 109, 0.25);
+  background: #f4fbf6;
+  color: var(--mint);
+}
+
+.questionButton:hover {
+  transform: translateY(-1px);
+  background: #eaf6ef;
+}
+
+.cartPanel {
+  display: grid;
+  gap: 14px;
+}
+
+.emptyCart {
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.cartList {
+  display: grid;
+  gap: 10px;
+}
+
+.cartItem {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--surface-warm);
+}
+
+.cartItem span {
+  min-width: 0;
+  font-weight: 800;
+}
+
+.cartItem strong {
+  color: var(--accent-dark);
+}
+
+.notice {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #edf7f0;
+  color: var(--mint);
+  font-weight: 800;
+  animation: noticeIn 260ms ease;
+}
+
+@keyframes noticeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1180px) {
+  .dessertGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dessertDetailLayout {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 0.82fr);
+  }
+}
+
+@media (max-width: 840px) {
+  .pageShell {
+    padding: 14px;
+  }
+
+  .intro {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px 0 16px;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 17vw, 4.6rem);
+  }
+
+  .quickContact {
+    width: 100%;
+  }
+
+  .catalogHeader {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .dessertGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dessertCard {
+    grid-template-rows: 145px 1fr;
+  }
+
+  .cardBody {
+    padding: 13px;
+  }
+
+  .cardBody p {
+    min-height: 42px;
+  }
+
+  .photoButton,
+  .photoPlaceholder {
+    min-height: 340px;
+  }
+
+  .photoButton img {
+    height: 340px;
+  }
+
+  .dessertDetailLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .staticPanel {
+    position: static;
+  }
+
+  .detailPhoto img {
+    height: 390px;
+    min-height: 0;
+  }
+
+  .actionBlock {
+    grid-template-columns: 1fr;
+  }
+
+  .quantity {
+    width: 100%;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .dessertGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .dessertCard {
+    grid-template-rows: 190px 1fr;
+  }
+
+  .detailPhoto img {
+    height: 330px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
